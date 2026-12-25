@@ -56,7 +56,6 @@ function connectAndPing(url: string) {
 describe.each([
   { name: 'unparseable Host', target: '/', host: '[]' },
   { name: 'Host with an empty port', target: '/', host: ':' },
-  { name: 'scheme-relative target', target: '//:80', host: 'localhost' },
 ])('WebSocket upgrade with $name', (upgrade) => {
   test('closes that connection and keeps serving others', async () => {
     const t = initTRPC.create();

@@ -151,8 +151,15 @@ export function createURL(req: NodeHTTPRequest): URL {
 
     const host = req.headers.host ?? req.headers[':authority'] ?? 'localhost';
 
+    const origin = `${protocol}//${host}`;
     // oxlint-disable-next-line typescript/no-non-null-assertion
-    return new URL(req.url!, `${protocol}//${host}`);
+    const target = req.url!;
+    if (target.startsWith('/')) {
+      // A path is appended as it is: resolved against the origin, one that
+      // starts with `//` would be read as another host
+      return new URL(origin + target);
+    }
+    return new URL(target, origin);
   } catch (cause) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
